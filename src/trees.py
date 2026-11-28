@@ -1,5 +1,6 @@
 # Tree-based models: Decision Tree, Random Forest, XGBoost
 import pandas as pd
+import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -43,6 +44,11 @@ def train_xgboost(x_train,y_train):
     model.fit(x_train, y_train)
     return model
 
+def save_results(model, name, x_test, y_test):
+    metrics=evaluate_model(model, x_test, y_test)
+    pd.DataFrame([metrics]).to_csv(f"results/{name}.csv", index=False)
+    y_proba = model.predict_proba(x_test)[:, 1]
+    np.save(f"results/{name}_proba.npy", y_proba)
 
 
 
