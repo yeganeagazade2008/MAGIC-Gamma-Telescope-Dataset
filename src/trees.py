@@ -2,6 +2,7 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
 
 def load_data(path):
     df = pd.read_csv(path, index_col=0)
@@ -18,4 +19,10 @@ def train_decision_tree(x_train, y_train,max_depth=None):
     model=DecisionTreeClassifier(random_state=42,max_depth=max_depth)
     model.fit(x_train, y_train)
     return model
+
+def train_random_forest(x_train, y_train):
+    model=RandomForestClassifier(n_estimators=100, random_state=42)
+    model.fit(x_train, y_train)
+    return model
+
 
