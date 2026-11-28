@@ -4,6 +4,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from xgboost import XGBClassifier
 
 def load_data(path):
     df = pd.read_csv(path, index_col=0)
@@ -36,5 +37,12 @@ def evaluate_model(model, x_test, y_test):
         "f1": f1_score(y_test, y_pred),
         "roc_auc": roc_auc_score(y_test, y_proba)
     }
+
+def train_xgboost(x_train,y_train):
+    model=XGBClassifier(n_estimators=100, random_state=42)
+    model.fit(x_train, y_train)
+    return model
+
+
 
 
