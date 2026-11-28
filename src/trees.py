@@ -50,6 +50,11 @@ def save_results(model, name, x_test, y_test):
     y_proba = model.predict_proba(x_test)[:, 1]
     np.save(f"results/{name}_proba.npy", y_proba)
 
+def get_feature_importance(model, x_train):
+    importance=pd.Series(model.feature_importances_, index=x_train.columns)
+    importance = importance.sort_values(ascending=False)
+    return importance
+
 def main():
     x, y = load_data("data/telescope_data.csv")
     x_train, x_test, y_train, y_test = split_data(x, y)
