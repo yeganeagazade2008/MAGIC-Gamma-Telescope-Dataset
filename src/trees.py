@@ -14,8 +14,8 @@ def split_data(x,y):
     x_train, x_test, y_train, y_test =train_test_split(x,y,test_size=0.2,random_state=42,stratify=y)
     return x_train, x_test, y_train, y_test
 
-def train_decision_tree(x_train, y_train):
-    model=DecisionTreeClassifier(random_state=42)
+def train_decision_tree(x_train, y_train,max_depth=None):
+    model=DecisionTreeClassifier(random_state=42,max_depth=max_depth)
     model.fit(x_train, y_train)
     return model
 
