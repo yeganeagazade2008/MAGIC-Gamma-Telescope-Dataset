@@ -4,6 +4,7 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.inspection import permutation_importance
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
 from xgboost import XGBClassifier
 
@@ -52,6 +53,12 @@ def save_results(model, name, x_test, y_test):
 
 def get_feature_importance(model, x_train):
     importance=pd.Series(model.feature_importances_, index=x_train.columns)
+    importance = importance.sort_values(ascending=False)
+    return importance
+
+def get_permutation_importance(model, x_test, y_test):
+    result = permutation_importance(model, x_test, y_test, n_repeats=10, random_state=42, scoring="roc_auc")
+    importance=pd.Series(result.importances_mean, index=x_test.columns)
     importance = importance.sort_values(ascending=False)
     return importance
 
