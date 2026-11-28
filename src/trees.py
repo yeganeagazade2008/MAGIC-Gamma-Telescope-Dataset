@@ -1,5 +1,6 @@
 # Tree-based models: Decision Tree, Random Forest, XGBoost
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
 def load_data(path):
     df = pd.read_csv(path, index_col=0)
@@ -7,3 +8,7 @@ def load_data(path):
     y = df["class"]
     x = df.drop(columns=["class"])
     return x, y
+
+def split_data(x,y):
+    x_train, x_test, y_train, y_test =train_test_split(x,y,test_size=0.2,random_state=42,stratify=y)
+    return x_train, x_test, y_train, y_test
