@@ -50,5 +50,19 @@ def save_results(model, name, x_test, y_test):
     y_proba = model.predict_proba(x_test)[:, 1]
     np.save(f"results/{name}_proba.npy", y_proba)
 
+def main():
+    x, y = load_data("data/telescope_data.csv")
+    x_train, x_test, y_train, y_test = split_data(x, y)
+    model=train_decision_tree(x_train, y_train, max_depth=8)
+    save_results(model, "decision_tree", x_test, y_test)
+    model=train_random_forest(x_train, y_train)
+    save_results(model, "random_forest", x_test, y_test)
+    model=train_xgboost(x_train, y_train)
+    save_results(model, "xgboost", x_test, y_test)
+
+if __name__ == "__main__":
+    main()
+
+
 
 
