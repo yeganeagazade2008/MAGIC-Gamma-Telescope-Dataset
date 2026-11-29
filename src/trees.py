@@ -1,6 +1,7 @@
 # Tree-based models: Decision Tree, Random Forest, XGBoost
 import pandas as pd
 import numpy as np
+import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
@@ -61,6 +62,14 @@ def get_permutation_importance(model, x_test, y_test):
     importance=pd.Series(result.importances_mean, index=x_test.columns)
     importance = importance.sort_values(ascending=False)
     return importance
+
+def plot_importance(importance, title, path):
+    importance.sort_values().plot(kind="barh")
+    plt.title(title)
+    plt.xlabel("Importance")
+    plt.tight_layout()
+    plt.savefig(path, dpi=300)
+    plt.close()
 
 def main():
     x, y = load_data("data/telescope_data.csv")
