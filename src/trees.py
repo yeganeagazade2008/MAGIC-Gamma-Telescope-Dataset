@@ -89,6 +89,8 @@ def main():
     plot_importance(get_permutation_importance(model, x_test, y_test), "Random Forest: permutation importance", "results/rf_permutation.png")
     model=train_xgboost(x_train, y_train)
     save_results(model, "xgboost", x_test, y_test)
+    model=tune_random_forest(x_train, y_train)
+    save_results(model, "random_forest_tuned", x_test, y_test)
 
 if __name__ == "__main__":
     main()
