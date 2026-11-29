@@ -78,6 +78,8 @@ def main():
     save_results(model, "decision_tree", x_test, y_test)
     model=train_random_forest(x_train, y_train)
     save_results(model, "random_forest", x_test, y_test)
+    plot_importance(get_feature_importance(model, x_train), "Random Forest: impurity importance", "results/rf_importance.png")
+    plot_importance(get_permutation_importance(model, x_test, y_test), "Random Forest: permutation importance", "results/rf_permutation.png")
     model=train_xgboost(x_train, y_train)
     save_results(model, "xgboost", x_test, y_test)
 
