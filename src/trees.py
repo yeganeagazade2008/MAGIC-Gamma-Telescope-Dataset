@@ -7,6 +7,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.inspection import permutation_importance
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, roc_auc_score
+from sklearn.model_selection import RandomizedSearchCV
 from xgboost import XGBClassifier
 
 def load_data(path):
@@ -70,6 +71,12 @@ def plot_importance(importance, title, path):
     plt.tight_layout()
     plt.savefig(path, dpi=300)
     plt.close()
+
+def tune_random_forest(x_train, y_train):
+    param_dist = {"n_estimators": [100, 200, 300], "max_depth": [8, 12, 16, None], "min_samples_leaf": [1, 2, 5]}
+    search = RandomizedSearchCV(RandomForestClassifier(random_state=42),param_distributions=param_dist,n_iter=8,cv=5,scoring="roc_auc",random_state=42, n_jobs=-1)
+    search.fit(x_train, y_train)       
+    return search.best_estimator_
 
 def main():
     x, y = load_data("data/telescope_data.csv")
