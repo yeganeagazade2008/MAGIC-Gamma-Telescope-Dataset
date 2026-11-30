@@ -11,7 +11,7 @@ from sklearn.model_selection import RandomizedSearchCV
 from xgboost import XGBClassifier
 
 def load_data(path):
-    df = pd.read_csv(path, index_col=0)
+    df = pd.read_csv(path)
     df["class"] = df["class"].map({"g": 1, "h": 0})
     y = df["class"]
     x = df.drop(columns=["class"])
@@ -85,7 +85,7 @@ def tune_xgboost(x_train, y_train):
     return search.best_estimator_
 
 def main():
-    x, y = load_data("data/telescope_data.csv")
+    x, y = load_data("data/telescope_clean.csv")
     x_train, x_test, y_train, y_test = split_data(x, y)
     model=train_decision_tree(x_train, y_train, max_depth=8)
     save_results(model, "decision_tree", x_test, y_test)
