@@ -78,6 +78,12 @@ def tune_random_forest(x_train, y_train):
     search.fit(x_train, y_train)       
     return search.best_estimator_
 
+def tune_xgboost(x_train, y_train):
+    param_dist = {"n_estimators": [100, 200, 300], "max_depth": [3, 5, 7], "learning_rate": [0.05, 0.1, 0.2], "subsample": [0.8, 1.0]}
+    search = RandomizedSearchCV(XGBClassifier(random_state=42),param_distributions=param_dist,n_iter=8,cv=5,scoring="roc_auc",random_state=42, n_jobs=-1)
+    search.fit(x_train, y_train)
+    return search.best_estimator_
+
 def main():
     x, y = load_data("data/telescope_data.csv")
     x_train, x_test, y_train, y_test = split_data(x, y)
@@ -91,6 +97,8 @@ def main():
     save_results(model, "xgboost", x_test, y_test)
     model=tune_random_forest(x_train, y_train)
     save_results(model, "random_forest_tuned", x_test, y_test)
+    model=tune_xgboost(x_train, y_train)
+    save_results(model, "xgboost_tuned", x_test, y_test)
 
 if __name__ == "__main__":
     main()
