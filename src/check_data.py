@@ -1,0 +1,21 @@
+import pandas as pd
+DATA_PATH = "data/telescope_data.csv"
+df = pd.read_csv(DATA_PATH, index_col=0)
+print("Shape (rows, columns):", df.shape)
+print()
+print("Column types:")
+print(df.dtypes)
+print()
+print("Missing values per column:")
+print(df.isna().sum())
+print()
+print("Duplicate rows:", df.duplicated().sum())
+print()
+print("Class counts:")
+print(df["class"].value_counts())
+print()
+dups = df[df.duplicated(keep=False)]
+print("Rows involved in duplication:", len(dups))
+print("Their classes:")
+print(dups["class"].value_counts())
+print(dups.sort_values("fLength").head(6))
