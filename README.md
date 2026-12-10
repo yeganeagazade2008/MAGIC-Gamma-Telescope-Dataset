@@ -317,8 +317,6 @@ not be interpreted as a completely independent evaluation.
 
 ## Authors
 
-## Authors
-
 - Gular Hagverdiyeva — Data Cleaning and EDA
 - Tovuz Seyidova— Preprocessing and Feature Engineering
 - Elnur Guliyev — Classical Models
