@@ -1,0 +1,14 @@
+{
+  "n_rows": 18905,
+  "n_features": 10,
+  "missing_values": 0,
+  "duplicate_rows": 0,
+  "class_counts": {
+    "1": 12332,
+    "0": 6573
+  },
+  "class_fractions": {
+    "1": 0.6523,
+    "0": 0.3477
+  }
+}

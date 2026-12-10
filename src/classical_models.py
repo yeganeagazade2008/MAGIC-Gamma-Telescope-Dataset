@@ -15,6 +15,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from preprocessing import build_preprocessor
 
 
 def load_data(path: str):
@@ -36,24 +37,36 @@ def split_data(x, y):
     return x_train, x_test, y_train, y_test
 
 
-def train_logistic_regression(x_train, y_train, max_iter: int = 1000, c_value: float = 1.0):
-    model = Pipeline(
-        [
-            ("scaler", StandardScaler()),
-            ("clf", LogisticRegression(C=c_value, max_iter=max_iter, random_state=42)),
-        ]
-    )
+def train_logistic_regression(
+    x_train, y_train, max_iter=1000, c_value=1.0
+):
+    model = Pipeline([
+        ("preprocessing", build_preprocessor(
+            use_transformations=True,
+            use_feature_engineering=True
+        )),
+        ("clf", LogisticRegression(
+            C=c_value,
+            max_iter=max_iter,
+            random_state=42
+        ))
+    ])
+
     model.fit(x_train, y_train)
     return model
 
+def train_knn(x_train, y_train, n_neighbors=15):
+    model = Pipeline([
+        ("preprocessing", build_preprocessor(
+            use_transformations=True,
+            use_feature_engineering=False
+        )),
+        ("clf", KNeighborsClassifier(
+            n_neighbors=n_neighbors,
+            n_jobs=-1
+        ))
+    ])
 
-def train_knn(x_train, y_train, n_neighbors: int = 15):
-    model = Pipeline(
-        [
-            ("scaler", StandardScaler()),
-            ("clf", KNeighborsClassifier(n_neighbors=n_neighbors, n_jobs=-1)),
-        ]
-    )
     model.fit(x_train, y_train)
     return model
 
