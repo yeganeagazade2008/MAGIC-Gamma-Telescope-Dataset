@@ -317,6 +317,14 @@ not be interpreted as a completely independent evaluation.
 
 ## Authors
 
-Computer Science students at UFAZ.
+## Authors
+
+- Gular Hagverdiyeva — Data Cleaning and EDA
+- Tovuz Seyidova— Preprocessing and Feature Engineering
+- Elnur Guliyev — Classical Models
+- Yegana Aghazada — Tree-Based Models and Hyperparameter Tuning
+- Nazani Garayeva — Advanced Models, Final Comparison and Project Integration
+- Esra Mammadova — Report Writing and Documentation
+
 
 Group Machine Learning Project.
