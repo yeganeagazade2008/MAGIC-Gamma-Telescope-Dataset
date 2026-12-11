@@ -315,14 +315,21 @@ The same test split was evaluated before and after
 preprocessing changes, so the final test results should
 not be interpreted as a completely independent evaluation.
 
-## Authors
+## Authors and Contributions
 
-- Gular Hagverdiyeva — Data Cleaning and EDA
-- Tovuz Seyidova— Preprocessing and Feature Engineering
-- Elnur Guliyev — Classical Models
-- Yegana Aghazada — Tree-Based Models and Hyperparameter Tuning
-- Nazani Garayeva — Advanced Models, Final Comparison and Project Integration
-- Esra Mammadova — Report Writing and Documentation
+| Team Member | Contribution |
+|---|---|
+| Gular Hagverdiyeva | Data Cleaning and Exploratory Data Analysis |
+| Tovuz Seyidova | Preprocessing and Feature Engineering |
+| Elnur Guliyev | Classical Models |
+| Yegana Aghazada | Tree-Based Models and Hyperparameter Tuning |
+| Nazani Garayeva | SVM, MLP, Additional Preprocessing and Feature Engineering, Final Model Comparison, Visualization and Project Integration |
+| Esra Mammadova | Report Writing and Documentation |
 
+Group Machine Learning Project — UFAZ.
 
-Group Machine Learning Project.
+## License
+
+The project code is licensed under the MIT License.
+The dataset is licensed under CC BY 4.0.
+See [LICENSE](LICENSE) and [Data Documentation](data/README.md).
