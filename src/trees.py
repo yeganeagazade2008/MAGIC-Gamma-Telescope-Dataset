@@ -1,6 +1,7 @@
 # Tree-based models: Decision Tree, Random Forest, XGBoost
 import pandas as pd
 import numpy as np
+import os
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -53,6 +54,12 @@ def save_results(model, name, x_test, y_test):
     y_proba = model.predict_proba(x_test)[:, 1]
     np.save(f"results/{name}_proba.npy", y_proba)
 
+def save_search(search, name):
+    pd.DataFrame(search.cv_results_).to_csv(f"results/{name}_cv.csv", index=False)
+    pd.DataFrame([ {**search.best_params_, "best_cv_roc_auc": search.best_score_} ]).to_csv(f"results/{name}_best.csv", index=False)
+
+
+
 def get_feature_importance(model, x_train):
     importance=pd.Series(model.feature_importances_, index=x_train.columns)
     importance = importance.sort_values(ascending=False)
@@ -76,15 +83,16 @@ def tune_random_forest(x_train, y_train):
     param_dist = {"n_estimators": [100, 200, 300], "max_depth": [8, 12, 16, None], "min_samples_leaf": [1, 2, 5]}
     search = RandomizedSearchCV(RandomForestClassifier(random_state=42),param_distributions=param_dist,n_iter=8,cv=5,scoring="roc_auc",random_state=42, n_jobs=-1)
     search.fit(x_train, y_train)       
-    return search.best_estimator_
+    return search.best_estimator_, search
 
 def tune_xgboost(x_train, y_train):
     param_dist = {"n_estimators": [100, 200, 300], "max_depth": [3, 5, 7], "learning_rate": [0.05, 0.1, 0.2], "subsample": [0.8, 1.0]}
     search = RandomizedSearchCV(XGBClassifier(random_state=42),param_distributions=param_dist,n_iter=8,cv=5,scoring="roc_auc",random_state=42, n_jobs=-1)
     search.fit(x_train, y_train)
-    return search.best_estimator_
+    return search.best_estimator_, search
 
 def main():
+    os.makedirs("results", exist_ok=True)
     x, y = load_data("data/telescope_clean.csv")
     x_train, x_test, y_train, y_test = split_data(x, y)
     model=train_decision_tree(x_train, y_train, max_depth=8)
@@ -95,10 +103,12 @@ def main():
     plot_importance(get_permutation_importance(model, x_test, y_test), "Random Forest: permutation importance", "results/rf_permutation.png")
     model=train_xgboost(x_train, y_train)
     save_results(model, "xgboost", x_test, y_test)
-    model=tune_random_forest(x_train, y_train)
+    model,search=tune_random_forest(x_train, y_train)
     save_results(model, "random_forest_tuned", x_test, y_test)
-    model=tune_xgboost(x_train, y_train)
+    save_search(search, "random_forest_tuned")
+    model,search=tune_xgboost(x_train, y_train)
     save_results(model, "xgboost_tuned", x_test, y_test)
+    save_search(search, "xgboost_tuned")
 
 if __name__ == "__main__":
     main()
