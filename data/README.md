@@ -40,3 +40,17 @@ the ROC curve should be used to compare classifiers.
 - No missing values.
 - Outliers (IQR rule) were counted with `src/outliers.py` but kept: they are physical, and all values lie in valid ranges (fAlpha 0-90, fConc and fConc1 0-1).
 - No scaling is done here. Scaling must be fitted on the training set only, after the train/test split.
+
+## Dataset License
+
+The original MAGIC Gamma Telescope dataset is licensed under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Original citation:
+Bock, R. (2004). MAGIC Gamma Telescope [Dataset].
+UCI Machine Learning Repository.
+
+DOI: 10.24432/C52C8B
+
+The cleaned dataset was created by removing 115 duplicate rows.
+The dataset remains subject to its original license.
