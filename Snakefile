@@ -123,7 +123,9 @@ rule preprocessing_experiment:
 rule classical_models:
     input:
         clean="data/telescope_clean.csv",
+        dataset="src/dataset.py",
         preprocessing="src/preprocessing.py",
+        preprocessing_experiment="results/preprocessing_experiment.csv",
         script="src/classical_models.py"
     output:
         CLASSICAL_OUTPUTS
